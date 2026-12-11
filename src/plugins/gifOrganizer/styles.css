@@ -1,0 +1,463 @@
+/* Fuse dock and GIF picker into one continuous surface with zero corner step */
+[class*="contentWrapper_"]:has(.vc-gif-org-dock),
+[class*="drawerSizingWrapper_"]:has(.vc-gif-org-dock) {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-left: none !important;
+}
+
+/* Move Discord's left resize handle to the outer-left edge of the sidebar */
+[class*="drawerSizingWrapper_"]:has(.vc-gif-org-dock) [class*="resizeHandle_"] {
+    left: -58px !important;
+}
+
+/* Pixel-aligned Left Dock inheriting Discord's live theme surface & border */
+/* Fuse dock and GIF picker into one continuous surface with zero corner step */
+[class*="drawerSizingWrapper_"]:has(.vc-gif-org-dock),
+[class*="drawerSizingWrapper_"]:has(.vc-gif-org-dock) [class*="contentWrapper_"] {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-left: none !important;
+}
+
+/* Move Discord's left resize handle to the outer-left edge of the sidebar */
+[class*="drawerSizingWrapper_"]:has(.vc-gif-org-dock) [class*="resizeHandle_"] {
+    left: -58px !important;
+}
+
+/* Sub-pixel level Left Dock anchored to the outer drawer frame */
+/* Flatten left corners & border across the drawer and its immediate inner panels */
+[class*="drawerSizingWrapper_"]:has(.vc-gif-org-dock),
+[class*="drawerSizingWrapper_"]:has(.vc-gif-org-dock) > [class*="contentWrapper_"],
+[class*="drawerSizingWrapper_"]:has(.vc-gif-org-dock) > [class*="contentWrapper_"] > div,
+[class*="drawerSizingWrapper_"]:has(.vc-gif-org-dock) #gif-picker-tab-panel {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-left: none !important;
+}
+
+/* Move Discord's left resize handle to the outer-left edge of the sidebar */
+[class*="drawerSizingWrapper_"]:has(.vc-gif-org-dock) [class*="resizeHandle_"] {
+    left: -58px !important;
+}
+
+/* Flush, gap-free Left Dock connected directly into the picker */
+.vc-gif-org-dock {
+    position: absolute;
+    top: var(--vc-gif-dock-top, 0px);
+    left: -58px;
+    height: var(--vc-gif-dock-height, 100%);
+    width: 58px;
+    background-color: var(--vc-gif-dock-bg, var(--background-surface-higher, var(--background-secondary)));
+    border-top: var(--vc-gif-dock-border, 1px solid var(--border-subtle, var(--background-modifier-accent)));
+    border-bottom: var(--vc-gif-dock-border, 1px solid var(--border-subtle, var(--background-modifier-accent)));
+    border-left: var(--vc-gif-dock-border, 1px solid var(--border-subtle, var(--background-modifier-accent)));
+    border-right: 1px solid var(--border-faint, rgba(255, 255, 255, 0.04));
+    border-radius: 8px 0 0 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    gap: 8px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 10;
+    animation: vcGifDockSlideIn 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+
+
+
+@keyframes vcGifDockSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.vc-gif-org-dock::-webkit-scrollbar {
+    display: none;
+}
+
+/* Server-Rail Item Wrapper */
+.vc-gif-org-rail-item {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Left Active/Hover Pill (adapts to Light & Dark themes) */
+.vc-gif-org-pill {
+    position: absolute;
+    left: 0;
+    width: 4px;
+    height: 0;
+    border-radius: 0 4px 4px 0;
+    background-color: var(--header-primary, var(--text-default));
+    transition: height 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.vc-gif-org-rail-item:hover .vc-gif-org-pill {
+    height: 20px;
+}
+
+.vc-gif-org-rail-item.active .vc-gif-org-pill {
+    height: 36px;
+}
+
+/* Circle -> Squircle Server Tile */
+.vc-gif-org-tile {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--background-base-lower, var(--background-primary, var(--background-tertiary)));
+    color: var(--interactive-normal, var(--text-muted));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid var(--border-faint, transparent);
+    padding: 0;
+    transition:
+        border-radius 0.18s cubic-bezier(0.2, 0.9, 0.3, 1),
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.12s ease;
+}
+
+.vc-gif-org-rail-item:hover .vc-gif-org-tile,
+.vc-gif-org-rail-item.active .vc-gif-org-tile {
+    border-radius: 12px;
+}
+
+.vc-gif-org-tile:active {
+    transform: translateY(1px);
+}
+
+/* "+" Add Folder Button */
+.vc-gif-org-tile.add-btn {
+    color: var(--status-positive, #23a55a);
+}
+
+.vc-gif-org-rail-item:hover .vc-gif-org-tile.add-btn {
+    background-color: var(--status-positive, #23a55a);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+/* Home / All GIFs Button */
+.vc-gif-org-rail-item:hover .vc-gif-org-tile.home-btn,
+.vc-gif-org-rail-item.active .vc-gif-org-tile.home-btn {
+    background-color: var(--brand-experiment, #5865f2);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.vc-gif-org-divider {
+    width: 26px;
+    height: 1px;
+    background-color: var(--border-subtle, var(--background-modifier-accent));
+    flex-shrink: 0;
+}
+
+/* In-Flow Folder Container (replaces native GIF panel cleanly, never overlaps) */
+.vc-gif-org-folder-view {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 16px 16px 16px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: transparent;
+    animation: vcGifFolderFade 0.15s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes vcGifFolderFade {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Native Favorites-Style Header Bar */
+.vc-gif-org-folder-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 36px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+.vc-gif-org-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vc-gif-org-back-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--interactive-normal, var(--text-muted));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vc-gif-org-back-btn:hover {
+    background-color: var(--background-modifier-hover);
+    color: var(--interactive-active, var(--header-primary));
+}
+
+.vc-gif-org-folder-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--header-primary, var(--text-default));
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vc-gif-org-count-badge {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.vc-gif-org-delete-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vc-gif-org-delete-btn:hover {
+    background: var(--status-danger-background, rgba(242, 63, 67, 0.15));
+    color: var(--status-danger, #f23f43);
+}
+
+/* 2-Column Native GIF Grid */
+.vc-gif-org-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.vc-gif-org-gif-card {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--background-base-lower, var(--background-tertiary));
+    aspect-ratio: 16 / 10;
+    transition: box-shadow 0.15s ease;
+}
+
+.vc-gif-org-gif-card:hover {
+    box-shadow: 0 0 0 2px var(--brand-experiment, #5865f2);
+}
+
+.vc-gif-org-gif-card img,
+.vc-gif-org-gif-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Native Star-Style Action Button ("+" to Add, "-" to Remove) */
+.vc-gif-org-action-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: rgba(17, 18, 20, 0.78);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.14s ease, transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1), background-color 0.14s ease;
+    z-index: 25;
+}
+
+[class*="result_"] .vc-gif-org-action-btn.add {
+    right: auto;
+    left: 6px;
+}
+
+[class*="result_"]:hover .vc-gif-org-action-btn,
+.vc-gif-org-gif-card:hover .vc-gif-org-action-btn,
+.vc-gif-org-chat-host:hover .vc-gif-org-action-btn {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.vc-gif-org-action-btn.add:hover {
+    background: var(--brand-experiment, #5865f2);
+}
+
+.vc-gif-org-action-btn.remove:hover {
+    background: var(--status-danger, #f23f43);
+}
+
+/* Theme-Aware Discord Modal Backdrop & Pop-in Card */
+.vc-gif-org-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: vcGifBackdropFade 0.15s ease;
+}
+
+@keyframes vcGifBackdropFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.vc-gif-org-modal {
+    background: var(--modal-background, var(--background-primary));
+    border: 1px solid var(--border-subtle, var(--background-modifier-accent));
+    border-radius: 12px;
+    padding: 24px;
+    width: 380px;
+    max-width: 90vw;
+    box-shadow: var(--elevation-high, 0 12px 32px rgba(0, 0, 0, 0.5));
+    color: var(--text-normal, var(--text-default));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    animation: vcGifModalPop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes vcGifModalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.vc-gif-org-modal h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--header-primary, var(--text-default));
+}
+
+.vc-gif-org-modal p {
+    margin: -6px 0 4px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.vc-gif-org-input-box {
+    width: 100%;
+    background: var(--input-background, var(--background-base-lower, var(--background-tertiary)));
+    border: 1px solid var(--border-subtle, var(--background-modifier-accent));
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text-normal, var(--text-default));
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.vc-gif-org-input-box:focus {
+    border-color: var(--brand-experiment, #5865f2);
+}
+
+.vc-gif-org-color-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 2px;
+    font-size: 14px;
+    color: var(--text-normal, var(--text-default));
+}
+
+.vc-gif-org-color-picker {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border-subtle, var(--background-modifier-accent));
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.vc-gif-org-modal-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.vc-gif-org-modal-btn {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.vc-gif-org-modal-btn:active {
+transform: translateY(1px);
+}
+.vc-gif-org-modal-btn.primary {
+background: var(--brand-experiment, #5865f2);
+color: #ffffff;
+}
+.vc-gif-org-modal-btn.primary:hover {
+background: var(--brand-experiment-560, #4752c4);
+}
+.vc-gif-org-modal-btn.secondary {
+background: var(--button-secondary-background);
+color: var(--text-normal, var(--text-default));
+}
+.vc-gif-org-modal-btn.secondary:hover {
+background: var(--button-secondary-background-hover);
+}
